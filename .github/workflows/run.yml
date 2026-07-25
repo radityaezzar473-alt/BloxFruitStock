@@ -1,0 +1,20 @@
+name: Blox Fruit Stock Auto Check
+
+on:
+  schedule:
+    # Jalankan otomatis setiap 4 jam (sesuai jam restock)
+    - cron: '0 */4 * * *'
+  workflow_dispatch: # Tombol rahasia biar bisa kita tes kapan aja
+
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: Run script
+        run: python main.py
+        
